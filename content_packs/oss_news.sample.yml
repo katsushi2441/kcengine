@@ -1,0 +1,17 @@
+name: oss-news
+label: OSS News
+slug_prefix: oss
+daily_target: 10
+per_run_target: 2
+default_tags: [oss, ai]
+collectors:
+  - type: google_news_rss
+    query: "open source AI OR GitHub AI tool OR OSS LLM"
+generator:
+  type: template
+  title_template: "{source_title}: OSS技術メモ"
+  summary_template: "{source_title} をOSS技術ニュースとして整理します。"
+publisher:
+  type: json_file
+  path: ./output/oss_news.json
+  public_base_url: https://example.com/articles

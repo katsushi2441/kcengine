@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kcengine"
+version = "0.1.0"
+description = "Kurage Content Engine: agentic content workflow primitives for collection, generation, queueing, publishing, and monitoring."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "katsushi2441"}]
+dependencies = [
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+rq = ["redis>=5.0", "rq>=1.15"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+kcengine = "kcengine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kcengine*"]

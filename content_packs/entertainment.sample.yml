@@ -1,0 +1,23 @@
+name: entertainment
+label: Entertainment News
+slug_prefix: ent
+daily_target: 30
+per_run_target: 3
+default_tags: [entertainment]
+collectors:
+  - type: static
+    items:
+      - title: "Sample celebrity, movie, urban legend, or occult topic"
+        url: "https://example.com/sample-entertainment-topic"
+        source_name: "Example News"
+  - type: google_news_rss
+    query: "芸能 OR 映画 OR 都市伝説 OR オカルト OR 怪談 OR UFO"
+generator:
+  type: template
+  title_template: "{source_title}: エンタメニュース考察"
+  summary_template: "{source_title} を、芸能・都市伝説・オカルトを含むエンタメニュースとして整理します。"
+  context_template: "話題の背景、作品や関連資料、読者が確認すべき元情報を分けて扱います。"
+publisher:
+  type: json_file
+  path: ./output/entertainment_articles.json
+  public_base_url: https://example.com/entertainment

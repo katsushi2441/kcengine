@@ -1,0 +1,10 @@
+engine:
+  name: kcengine
+  timezone: Asia/Tokyo
+
+rqdb4ai:
+  api_url: ${RQDB4AI_API_URL:-http://127.0.0.1:18300}
+  token: ${RQDB4AI_API_TOKEN:-}
+
+kdeck:
+  goals_path: ./config/goals.local.json

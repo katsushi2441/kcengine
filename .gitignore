@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.sample
+output/
+configs/*.local.yml
+*.local.json
+.DS_Store
+
+kcengine.egg-info/
