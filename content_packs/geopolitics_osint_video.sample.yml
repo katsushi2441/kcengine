@@ -1,0 +1,28 @@
+name: geopolitics_osint_video
+label: Geopolitics OSINT Video
+version: 0.1.0
+default_tags: [geopolitics, osint, video, youtube]
+collectors:
+  - type: static
+    items:
+      - title: Licensed real-world footage from Wikimedia Commons
+        url: https://commons.wikimedia.org/wiki/Category:Videos_of_the_Russo-Ukrainian_War
+        source_name: Wikimedia Commons
+      - title: YouTube metadata is reference-only, not source footage
+        url: https://www.youtube.com/results?search_query=geopolitics+OSINT+map+update
+        source_name: YouTube Search
+generator:
+  type: template
+  template: "Create a transformative Japanese OSINT explainer video plan from licensed footage and reference metadata: {title}"
+publisher:
+  type: json_file
+  path: ./output/geopolitics_osint_video_items.json
+queue:
+  type: rqdb4ai
+  function: backend.geopolitics_video_jobs.produce_daily_video_job
+  queue: auto
+notes:
+  - Raw YouTube footage must not be downloaded or edited as source material.
+  - Use licensed/public-domain footage with source_url, media_url, license, artist, and credit fields.
+  - Avoid graphic violence, casualties, prisoner/interrogation footage, and direct combat-first footage.
+  - Publish summaries to entertainment.php with a YouTube embed after upload.
